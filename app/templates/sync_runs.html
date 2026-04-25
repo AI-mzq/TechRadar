@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}同步记录 · GitHub TechRadar{% endblock %}
+
+{% block content %}
+<section class="page-title-block">
+  <p class="eyebrow">Sync History</p>
+  <h1>同步记录</h1>
+  <p>查看手动同步与定时刷新的执行结果。</p>
+</section>
+
+<section class="panel-card">
+  <div class="panel-header">
+    <h2>最近任务</h2>
+  </div>
+  <div class="sync-list">
+    {% for item in sync_runs %}
+    <div class="sync-row">
+      <div>
+        <p class="sync-title">#{{ item.id }} · {{ item.trigger_type }} · {{ item.status }}</p>
+        <p class="sync-copy">开始：{{ item.started_at }}{% if item.finished_at %} · 结束：{{ item.finished_at }}{% endif %}</p>
+      </div>
+      <div class="sync-metrics">
+        <span>抓取 {{ item.total_fetched }}</span>
+        <span>入库 {{ item.total_upserted }}</span>
+        <span>分类 {{ item.total_classified }}</span>
+        <span>摘要 {{ item.total_summarized }}</span>
+      </div>
+      {% if item.error_message %}
+      <p class="sync-error">{{ item.error_message }}</p>
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="empty-state">还没有同步记录。</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

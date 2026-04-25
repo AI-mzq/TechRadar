@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ direction.name }} · GitHub TechRadar{% endblock %}
+
+{% block content %}
+<section class="page-title-block">
+  <p class="eyebrow">Track Detail</p>
+  <h1>{{ direction.name }}</h1>
+  <p>{{ direction.description or "暂无方向描述" }}</p>
+</section>
+
+<section class="panel-card">
+  <div class="panel-header">
+    <h2>仓库列表</h2>
+    <span>{{ repositories | length }} 条</span>
+  </div>
+  <div class="repo-list">
+    {% for repository in repositories %}
+    <a class="repo-row" href="/repositories/{{ repository.id }}">
+      <div>
+        <p class="repo-name">{{ repository.full_name }}</p>
+        <p class="repo-desc">{{ repository.description or "暂无描述" }}</p>
+      </div>
+      <div class="repo-meta">
+        <span>⭐ {{ repository.stars }}</span>
+        <span>{{ repository.language or "Unknown" }}</span>
+      </div>
+    </a>
+    {% else %}
+    <p class="empty-state">这个方向下还没有抓到仓库。</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

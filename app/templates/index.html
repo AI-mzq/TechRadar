@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}首页 · GitHub TechRadar{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+  <div>
+    <p class="eyebrow">MVP Dashboard</p>
+    <h1>追踪 GitHub 上值得持续观察的 AI 前沿项目</h1>
+    <p class="hero-copy">
+      当前覆盖 AI视频、大模型、多模态、AI绘画、Agent、具身智能六个方向，
+      支持手动同步、定时刷新、规则分类与自动摘要。
+    </p>
+  </div>
+  <div class="hero-actions">
+    <button id="sync-trigger" class="primary-button" type="button">立即同步</button>
+    <p class="sync-hint">最新状态：<span id="sync-latest-status">{{ latest_sync.status if latest_sync else "never" }}</span></p>
+    <p id="sync-feedback" class="sync-feedback" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="content-grid">
+  <article class="panel-card">
+    <div class="panel-header">
+      <h2>研究方向</h2>
+      <a href="/directions">查看全部</a>
+    </div>
+    <div class="direction-grid">
+      {% for direction in directions %}
+      <a class="direction-card" href="/directions/{{ direction.slug }}">
+        <p class="direction-name">{{ direction.name }}</p>
+        <p class="direction-desc">{{ direction.description or "暂无描述" }}</p>
+        <p class="direction-count">{{ direction.repository_count }} 个仓库</p>
+      </a>
+      {% else %}
+      <p class="empty-state">当前还没有方向数据。</p>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel-card">
+    <div class="panel-header">
+      <h2>最近入库仓库</h2>
+      <a href="/api/repositories">API</a>
+    </div>
+    <div class="repo-list">
+      {% for repository in repositories %}
+      <a class="repo-row" href="/repositories/{{ repository.id }}">
+        <div>
+          <p class="repo-name">{{ repository.full_name }}</p>
+          <p class="repo-desc">{{ repository.description or "暂无描述" }}</p>
+        </div>
+        <div class="repo-meta">
+          <span>⭐ {{ repository.stars }}</span>
+          <span>{{ repository.language or "Unknown" }}</span>
+        </div>
+      </a>
+      {% else %}
+      <p class="empty-state">暂无仓库，先点“立即同步”抓一轮数据。</p>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}

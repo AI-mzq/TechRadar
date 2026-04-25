@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GitHub TechRadar{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <a class="brand-mark" href="/">TechRadar</a>
+        <p class="brand-subtitle">GitHub 前沿技术发现工具 MVP</p>
+      </div>
+      <nav class="site-nav">
+        <a href="/">首页</a>
+        <a href="/directions">研究方向</a>
+        <a href="/sync-runs">同步记录</a>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="{{ url_for('static', path='/js/app.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
